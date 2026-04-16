@@ -1,0 +1,22 @@
+{
+  "stage": "transform_a_customer_count",
+  "total_customers": 40259,
+  "gender_distribution": {
+    "Male": 20703,
+    "Female": 19556
+  },
+  "marital_status_distribution": {
+    "Married": 9916,
+    "Divorced": 9908,
+    "Single": 6982,
+    "Widowed": 6836,
+    "Separated": 6617
+  },
+  "segment_distribution": {
+    "Segment5": 10478,
+    "Segment2": 8642,
+    "Segment4": 7634,
+    "Segment3": 6939,
+    "Segment1": 6566
+  }
+}

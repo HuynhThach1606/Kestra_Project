@@ -1,0 +1,35 @@
+datasources:
+  postgres:
+    url: jdbc:postgresql://${POSTGRES_HOST:postgres}:${POSTGRES_PORT:5432}/${POSTGRES_DB:kestra}
+    driverClassName: org.postgresql.Driver
+    username: ${POSTGRES_USER:kestra}
+    password: ${POSTGRES_PASSWORD:kestra}
+
+kestra:
+  server:
+    basicAuth:
+      enabled: true
+      username: ${KESTRA_BASIC_AUTH_USERNAME:admin@local.dev}
+      password: ${KESTRA_BASIC_AUTH_PASSWORD:password123}
+  repository:
+    type: postgres
+  queue:
+    type: postgres
+  storage:
+    type: s3
+    s3:
+      endpoint: ${MINIO_ENDPOINT}
+      access-key: ${MINIO_KESTRA_ACCESS_KEY}
+      secret-key: ${MINIO_KESTRA_SECRET_KEY}
+      region: ${MINIO_REGION}
+      bucket: ${MINIO_BUCKET}
+      force-path-style: true
+  plugins:
+    configurations:
+      - type: io.kestra.plugin.scripts.runner.docker.Docker
+        values:
+          volume-enabled: true
+          volumeEnabled: true
+  tasks:
+    tmpDir:
+      path: /tmp/kestra-wd/tmp

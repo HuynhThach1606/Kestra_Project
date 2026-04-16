@@ -1,0 +1,8 @@
+{
+  "stage": "transform_c_revenue_calculation",
+  "total_premium_amount": 122011048.0,
+  "average_premium_amount": 3030.65,
+  "total_coverage_amount": 19860025203.0,
+  "average_coverage_amount": 493306.47,
+  "premium_to_coverage_ratio": 0.006144
+}

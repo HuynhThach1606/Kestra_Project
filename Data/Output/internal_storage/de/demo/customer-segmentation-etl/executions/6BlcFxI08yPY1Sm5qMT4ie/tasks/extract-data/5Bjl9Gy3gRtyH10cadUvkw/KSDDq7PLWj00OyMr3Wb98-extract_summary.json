@@ -1,0 +1,27 @@
+{
+  "stage": "extract_data",
+  "source_csv": "/app/default-data/customer_segmentation_data.csv",
+  "rows_extracted": 53503,
+  "columns": [
+    "Customer ID",
+    "Age",
+    "Gender",
+    "Marital Status",
+    "Education Level",
+    "Geographic Information",
+    "Occupation",
+    "Income Level",
+    "Behavioral Data",
+    "Purchase History",
+    "Interactions with Customer Service",
+    "Insurance Products Owned",
+    "Coverage Amount",
+    "Premium Amount",
+    "Policy Type",
+    "Customer Preferences",
+    "Preferred Communication Channel",
+    "Preferred Contact Time",
+    "Preferred Language",
+    "Segmentation Group"
+  ]
+}

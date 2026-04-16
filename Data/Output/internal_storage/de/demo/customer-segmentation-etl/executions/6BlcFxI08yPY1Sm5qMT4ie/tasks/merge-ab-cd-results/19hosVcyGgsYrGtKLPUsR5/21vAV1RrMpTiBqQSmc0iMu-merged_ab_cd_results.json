@@ -1,0 +1,116 @@
+{
+  "stage": "merge_ab_cd_results",
+  "ab": {
+    "stage": "transform_ab_age_distribution",
+    "customer_metrics": {
+      "stage": "transform_a_customer_count",
+      "total_customers": 40259,
+      "gender_distribution": {
+        "Male": 20703,
+        "Female": 19556
+      },
+      "marital_status_distribution": {
+        "Married": 9916,
+        "Divorced": 9908,
+        "Single": 6982,
+        "Widowed": 6836,
+        "Separated": 6617
+      },
+      "segment_distribution": {
+        "Segment5": 10478,
+        "Segment2": 8642,
+        "Segment4": 7634,
+        "Segment3": 6939,
+        "Segment1": 6566
+      }
+    },
+    "age_segmentation": [
+      {
+        "age_band": "18-25",
+        "customer_count": 5664,
+        "avg_income_level": 83790.78,
+        "avg_premium_amount": 3031.41
+      },
+      {
+        "age_band": "26-35",
+        "customer_count": 7611,
+        "avg_income_level": 82797.74,
+        "avg_premium_amount": 3034.2
+      },
+      {
+        "age_band": "36-45",
+        "customer_count": 9240,
+        "avg_income_level": 82327.74,
+        "avg_premium_amount": 3033.95
+      },
+      {
+        "age_band": "46-55",
+        "customer_count": 6614,
+        "avg_income_level": 82199.23,
+        "avg_premium_amount": 2979.49
+      },
+      {
+        "age_band": "56-65",
+        "customer_count": 6835,
+        "avg_income_level": 83308.48,
+        "avg_premium_amount": 3032.7
+      },
+      {
+        "age_band": "66+",
+        "customer_count": 4295,
+        "avg_income_level": 83166.72,
+        "avg_premium_amount": 3091.8
+      }
+    ],
+    "dominant_age_band": "36-45"
+  },
+  "cd": {
+    "stage": "transform_cd_regional_metrics",
+    "revenue_metrics": {
+      "stage": "transform_c_revenue_calculation",
+      "total_premium_amount": 122011048.0,
+      "average_premium_amount": 3030.65,
+      "total_coverage_amount": 19860025203.0,
+      "average_coverage_amount": 493306.47,
+      "premium_to_coverage_ratio": 0.006144
+    },
+    "regional_top5_by_income": [
+      {
+        "geographic_information": "Telangana",
+        "customer_count": 765,
+        "avg_income_level": 86324.64,
+        "avg_premium_amount": 3091.63,
+        "total_coverage_amount": 386312238
+      },
+      {
+        "geographic_information": "Gujarat",
+        "customer_count": 1424,
+        "avg_income_level": 86182.72,
+        "avg_premium_amount": 3046.51,
+        "total_coverage_amount": 697080951
+      },
+      {
+        "geographic_information": "Chandigarh",
+        "customer_count": 1042,
+        "avg_income_level": 84819.72,
+        "avg_premium_amount": 3127.94,
+        "total_coverage_amount": 510721553
+      },
+      {
+        "geographic_information": "Lakshadweep",
+        "customer_count": 1603,
+        "avg_income_level": 84556.42,
+        "avg_premium_amount": 3053.68,
+        "total_coverage_amount": 815263382
+      },
+      {
+        "geographic_information": "Mizoram",
+        "customer_count": 1099,
+        "avg_income_level": 84414.86,
+        "avg_premium_amount": 2999.33,
+        "total_coverage_amount": 564627383
+      }
+    ],
+    "regional_count": 35
+  }
+}

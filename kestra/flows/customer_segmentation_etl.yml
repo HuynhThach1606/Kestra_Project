@@ -1,0 +1,237 @@
+id: customer_segmentation_etl
+namespace: de.demo
+
+description: |
+  Multi-stage ETL demo for customer segmentation using task-level orchestration in Kestra.
+
+inputs:
+  - id: source_file
+    type: FILE
+
+tasks:
+  - id: etl_orchestration_dag
+    type: io.kestra.plugin.core.flow.Dag
+    concurrent: 4
+    tasks:
+      - task:
+          id: extract_data
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            source.csv: "{{ inputs.source_file }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/extract_data.py
+              --source-csv source.csv
+              --output-csv extracted_data.csv
+              --summary-json extract_summary.json
+          outputFiles:
+            - extracted_data.csv
+            - extract_summary.json
+
+      - task:
+          id: clean_data
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            extracted_data.csv: "{{ outputs.extract_data.outputFiles['extracted_data.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/clean_data.py
+              --input-csv extracted_data.csv
+              --output-csv cleaned_data.csv
+              --summary-json clean_summary.json
+          outputFiles:
+            - cleaned_data.csv
+            - clean_summary.json
+        dependsOn:
+          - extract_data
+
+      - task:
+          id: transform_a_customer_count
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            cleaned_data.csv: "{{ outputs.clean_data.outputFiles['cleaned_data.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_a_customer_count.py
+              --input-csv cleaned_data.csv
+              --output-json a_customer_count.json
+          outputFiles:
+            - a_customer_count.json
+        dependsOn:
+          - clean_data
+
+      - task:
+          id: transform_b_age_segmentation
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            cleaned_data.csv: "{{ outputs.clean_data.outputFiles['cleaned_data.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_b_age_segmentation.py
+              --input-csv cleaned_data.csv
+              --output-csv b_age_segmentation.csv
+          outputFiles:
+            - b_age_segmentation.csv
+        dependsOn:
+          - clean_data
+
+      - task:
+          id: transform_c_revenue_calculation
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            cleaned_data.csv: "{{ outputs.clean_data.outputFiles['cleaned_data.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_c_revenue_calculation.py
+              --input-csv cleaned_data.csv
+              --output-json c_revenue_metrics.json
+          outputFiles:
+            - c_revenue_metrics.json
+        dependsOn:
+          - clean_data
+
+      - task:
+          id: transform_d_regional_income
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            cleaned_data.csv: "{{ outputs.clean_data.outputFiles['cleaned_data.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_d_regional_income.py
+              --input-csv cleaned_data.csv
+              --output-csv d_regional_income.csv
+          outputFiles:
+            - d_regional_income.csv
+        dependsOn:
+          - clean_data
+
+      - task:
+          id: transform_ab_age_distribution
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            a_customer_count.json: "{{ outputs.transform_a_customer_count.outputFiles['a_customer_count.json'] }}"
+            b_age_segmentation.csv: "{{ outputs.transform_b_age_segmentation.outputFiles['b_age_segmentation.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_ab_age_distribution.py
+              --customer-count-json a_customer_count.json
+              --age-segmentation-csv b_age_segmentation.csv
+              --output-json ab_age_distribution.json
+          outputFiles:
+            - ab_age_distribution.json
+        dependsOn:
+          - transform_a_customer_count
+          - transform_b_age_segmentation
+
+      - task:
+          id: transform_cd_regional_metrics
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            c_revenue_metrics.json: "{{ outputs.transform_c_revenue_calculation.outputFiles['c_revenue_metrics.json'] }}"
+            d_regional_income.csv: "{{ outputs.transform_d_regional_income.outputFiles['d_regional_income.csv'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/transform_cd_regional_metrics.py
+              --revenue-json c_revenue_metrics.json
+              --regional-csv d_regional_income.csv
+              --output-json cd_regional_metrics.json
+          outputFiles:
+            - cd_regional_metrics.json
+        dependsOn:
+          - transform_c_revenue_calculation
+          - transform_d_regional_income
+
+      - task:
+          id: merge_ab_cd_results
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            ab_age_distribution.json: "{{ outputs.transform_ab_age_distribution.outputFiles['ab_age_distribution.json'] }}"
+            cd_regional_metrics.json: "{{ outputs.transform_cd_regional_metrics.outputFiles['cd_regional_metrics.json'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/merge_ab_cd_results.py
+              --ab-json ab_age_distribution.json
+              --cd-json cd_regional_metrics.json
+              --output-json merged_ab_cd_results.json
+          outputFiles:
+            - merged_ab_cd_results.json
+        dependsOn:
+          - transform_ab_age_distribution
+          - transform_cd_regional_metrics
+
+      - task:
+          id: generate_report_flow
+          type: io.kestra.plugin.scripts.python.Commands
+          containerImage: kestra-etl:latest
+          taskRunner:
+            type: io.kestra.plugin.scripts.runner.docker.Docker
+            pullPolicy: IF_NOT_PRESENT
+            volumes:
+              - /home/thachhuynh/Kestra_Project/etl-image/scripts:/opt/etl-scripts:ro
+          inputFiles:
+            merged_ab_cd_results.json: "{{ outputs.merge_ab_cd_results.outputFiles['merged_ab_cd_results.json'] }}"
+          commands:
+            - >-
+              python /opt/etl-scripts/generate_report_flow.py
+              --input-json merged_ab_cd_results.json
+              --output-markdown final_report.md
+              --output-json final_report.json
+          outputFiles:
+            - final_report.md
+            - final_report.json
+        dependsOn:
+          - merge_ab_cd_results

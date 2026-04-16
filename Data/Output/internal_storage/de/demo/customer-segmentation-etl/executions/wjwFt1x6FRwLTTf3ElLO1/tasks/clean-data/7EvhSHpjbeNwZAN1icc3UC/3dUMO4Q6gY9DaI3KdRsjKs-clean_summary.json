@@ -1,0 +1,6 @@
+{
+  "stage": "clean_data",
+  "raw_rows": 53503,
+  "clean_rows": 40259,
+  "dropped_rows": 13244
+}

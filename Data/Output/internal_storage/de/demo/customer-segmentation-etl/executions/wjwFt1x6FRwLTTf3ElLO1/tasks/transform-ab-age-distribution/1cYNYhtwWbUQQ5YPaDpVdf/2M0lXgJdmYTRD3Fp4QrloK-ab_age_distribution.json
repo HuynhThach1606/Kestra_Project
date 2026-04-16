@@ -1,0 +1,64 @@
+{
+  "stage": "transform_ab_age_distribution",
+  "customer_metrics": {
+    "stage": "transform_a_customer_count",
+    "total_customers": 40259,
+    "gender_distribution": {
+      "Male": 20703,
+      "Female": 19556
+    },
+    "marital_status_distribution": {
+      "Married": 9916,
+      "Divorced": 9908,
+      "Single": 6982,
+      "Widowed": 6836,
+      "Separated": 6617
+    },
+    "segment_distribution": {
+      "Segment5": 10478,
+      "Segment2": 8642,
+      "Segment4": 7634,
+      "Segment3": 6939,
+      "Segment1": 6566
+    }
+  },
+  "age_segmentation": [
+    {
+      "age_band": "18-25",
+      "customer_count": 5664,
+      "avg_income_level": 83790.78,
+      "avg_premium_amount": 3031.41
+    },
+    {
+      "age_band": "26-35",
+      "customer_count": 7611,
+      "avg_income_level": 82797.74,
+      "avg_premium_amount": 3034.2
+    },
+    {
+      "age_band": "36-45",
+      "customer_count": 9240,
+      "avg_income_level": 82327.74,
+      "avg_premium_amount": 3033.95
+    },
+    {
+      "age_band": "46-55",
+      "customer_count": 6614,
+      "avg_income_level": 82199.23,
+      "avg_premium_amount": 2979.49
+    },
+    {
+      "age_band": "56-65",
+      "customer_count": 6835,
+      "avg_income_level": 83308.48,
+      "avg_premium_amount": 3032.7
+    },
+    {
+      "age_band": "66+",
+      "customer_count": 4295,
+      "avg_income_level": 83166.72,
+      "avg_premium_amount": 3091.8
+    }
+  ],
+  "dominant_age_band": "36-45"
+}

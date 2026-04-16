@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-04-13T09:13:27.254626+00:00",
+  "total_customers": 40259,
+  "dominant_age_band": "36-45",
+  "total_premium_amount": 122011048.0,
+  "average_premium_amount": 3030.65,
+  "top_regions": [
+    {
+      "geographic_information": "Telangana",
+      "customer_count": 765,
+      "avg_income_level": 86324.64,
+      "avg_premium_amount": 3091.63,
+      "total_coverage_amount": 386312238
+    },
+    {
+      "geographic_information": "Gujarat",
+      "customer_count": 1424,
+      "avg_income_level": 86182.72,
+      "avg_premium_amount": 3046.51,
+      "total_coverage_amount": 697080951
+    },
+    {
+      "geographic_information": "Chandigarh",
+      "customer_count": 1042,
+      "avg_income_level": 84819.72,
+      "avg_premium_amount": 3127.94,
+      "total_coverage_amount": 510721553
+    },
+    {
+      "geographic_information": "Lakshadweep",
+      "customer_count": 1603,
+      "avg_income_level": 84556.42,
+      "avg_premium_amount": 3053.68,
+      "total_coverage_amount": 815263382
+    },
+    {
+      "geographic_information": "Mizoram",
+      "customer_count": 1099,
+      "avg_income_level": 84414.86,
+      "avg_premium_amount": 2999.33,
+      "total_coverage_amount": 564627383
+    }
+  ]
+}
